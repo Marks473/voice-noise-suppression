@@ -1,0 +1,148 @@
+{
+  "scenario": "three independent speech clips with seeded noise and known pauses",
+  "cleanup_method": "wiener",
+  "cleanup_source": "results/stage06_metrics.json",
+  "run_mode": "stage06_selected_method",
+  "samplerate_hz": 16000,
+  "random_seed_demo": 9042,
+  "random_seed_calibration_base": 12000,
+  "target_input_snr_db": 6.0,
+  "snr_formula": "10*log10(sum(s**2)/sum((s-out)**2))",
+  "threshold": 6.030538185249522,
+  "channel_snr_criterion_db": 10.0,
+  "channel_snr_criterion_power_ratio": 10.0,
+  "recommendation_edge_cases": {
+    "snr_unavailable": {
+      "command": "старт",
+      "recognition_status": "команда распознана",
+      "snr_db": null,
+      "criterion_snr_db": 10.0,
+      "channel_status": "оценка ОСШ недоступна",
+      "operator_action": "повторить запись; оценка ОСШ недоступна"
+    },
+    "snr_below_threshold": {
+      "command": "старт",
+      "recognition_status": "команда распознана",
+      "snr_db": 9.99,
+      "criterion_snr_db": 10.0,
+      "channel_status": "шумоподавление недостаточно",
+      "operator_action": "повторить после усиления шумоподавления"
+    },
+    "snr_at_threshold": {
+      "command": "старт",
+      "recognition_status": "команда распознана",
+      "snr_db": 10.0,
+      "criterion_snr_db": 10.0,
+      "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+      "operator_action": "передать распознанную команду оператору"
+    },
+    "unknown_command_with_good_snr": {
+      "command": null,
+      "recognition_status": "команда не распознана",
+      "snr_db": 15.0,
+      "criterion_snr_db": 10.0,
+      "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+      "operator_action": "запросить повтор команды"
+    }
+  },
+  "threshold_method": "midpoint between maximum positive calibration distance and nearest negative calibration distance",
+  "threshold_uses_demonstration_tests": false,
+  "threshold_calibration": {
+    "cleanup_method": "wiener",
+    "target_input_snr_db": 6.0,
+    "positive_examples": [
+      {
+        "file": "calibration_start.wav",
+        "command": "старт",
+        "seed": 12000
+      },
+      {
+        "file": "calibration_stop.wav",
+        "command": "стоп",
+        "seed": 12001
+      }
+    ],
+    "positive_distances_to_same_class_templates": {
+      "старт": 5.84315584896354,
+      "стоп": 5.502805243864267
+    },
+    "positive_max_distance": 5.84315584896354,
+    "negative_example": {
+      "file": "calibration_negative.wav",
+      "seed": 12002
+    },
+    "negative_nearest_template_distance": 6.217920521535504,
+    "midpoint": 6.030538185249522
+  },
+  "demonstration": {
+    "correct": 3,
+    "examples": 3,
+    "measured_accuracy_fraction": 1.0,
+    "rows": [
+      {
+        "file": "demo_start.wav",
+        "expected": "старт",
+        "recognized": "старт",
+        "distance": 5.812229908394984,
+        "reference_wav": "stage09_demo_start_reference.wav",
+        "noisy_wav": "stage09_demo_start_noisy.wav",
+        "cleaned_wav": "stage09_demo_start_cleaned.wav",
+        "snr_before_db": 6.0,
+        "snr_after_db": 16.51193583687165,
+        "recommendation": {
+          "command": "старт",
+          "recognition_status": "команда распознана",
+          "snr_db": 16.51193583687165,
+          "criterion_snr_db": 10.0,
+          "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+          "operator_action": "передать распознанную команду оператору"
+        }
+      },
+      {
+        "file": "demo_stop.wav",
+        "expected": "стоп",
+        "recognized": "стоп",
+        "distance": 5.733329852283273,
+        "reference_wav": "stage09_demo_stop_reference.wav",
+        "noisy_wav": "stage09_demo_stop_noisy.wav",
+        "cleaned_wav": "stage09_demo_stop_cleaned.wav",
+        "snr_before_db": 6.0,
+        "snr_after_db": 17.475290636031612,
+        "recommendation": {
+          "command": "стоп",
+          "recognition_status": "команда распознана",
+          "snr_db": 17.475290636031612,
+          "criterion_snr_db": 10.0,
+          "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+          "operator_action": "передать распознанную команду оператору"
+        }
+      },
+      {
+        "file": "demo_unknown.wav",
+        "expected": null,
+        "recognized": null,
+        "distance": 6.212868126271975,
+        "reference_wav": "stage09_demo_unknown_reference.wav",
+        "noisy_wav": "stage09_demo_unknown_noisy.wav",
+        "cleaned_wav": "stage09_demo_unknown_cleaned.wav",
+        "snr_before_db": 6.0,
+        "snr_after_db": 17.03331852882613,
+        "recommendation": {
+          "command": null,
+          "recognition_status": "команда не распознана",
+          "snr_db": 17.03331852882613,
+          "criterion_snr_db": 10.0,
+          "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+          "operator_action": "запросить повтор команды"
+        }
+      }
+    ]
+  },
+  "limitations": [
+    "Все синтетические клипы используют один голос Microsoft Irina Desktop ru-RU.",
+    "Три демонстрационных случая не оценивают устойчивость к другим дикторам.",
+    "Порог калибруется по двум положительным примерам и одному отрицательному примеру."
+  ],
+  "stage10_threshold_reload_verified": true,
+  "stage10_loaded_threshold": 6.030538185249522
+}

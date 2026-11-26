@@ -1,0 +1,13 @@
+{
+  "snr_before_db": -1.0001317019606943,
+  "snr_after_db": 3.6753780516731034,
+  "improvement_db": 4.675509753633798,
+  "stage04_snr_after_db": 8.237711358997691,
+  "quality_factor": 18.0,
+  "frequencies_hz": [
+    90,
+    180,
+    270,
+    360
+  ]
+}

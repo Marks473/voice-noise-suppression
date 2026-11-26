@@ -1,0 +1,12 @@
+{
+  "jerk_db2": 0.007918941398619104,
+  "jerk_raw_db2": 0.0596558721067956,
+  "n_frames": 999,
+  "time_s": 9.98,
+  "kalman_Q": 0.01,
+  "kalman_R": 1.0,
+  "raw_delay_at_jump_s": 1.6024687499999999,
+  "smoothed_delay_at_jump_s": 1.6624687500000004,
+  "additional_kalman_delay_s": 0.0600000000000005,
+  "description": "Jerk is mean square adjacent difference (np.diff**2) in dB². raw_delay: first crossing of -25dB after 5s for raw noise_db. smoothed_delay: same for Kalman output. additional_kalman_delay = smoothed - raw (extra delay from Kalman smoothing). None if no crossing."
+}

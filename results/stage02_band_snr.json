@@ -1,5 +1,5 @@
 {
-  "snr_mix_db": 5.0,
+  "target_mix_snr_db": 5.0,
   "windows": {
     "прямоугольное": {
       "main_lobe_bins": 2.0,

@@ -1,0 +1,80 @@
+{
+  "input": "C:\\Temp\\voice_report_g3u6zarm\\data\\processed\\stage09_demo_unknown_noisy.wav",
+  "sample_rate_hz": 16000,
+  "duration_s": 1.60375,
+  "rms_dbfs": -39.31276990616145,
+  "status": "канал в норме по критерию ОСШ 10 дБ",
+  "selected_method": "wiener",
+  "method_selection_source": "results/stage06_metrics.json, максимальный контрольный ОСШ этапа 6",
+  "vad_activity": {
+    "speech_frames": 5,
+    "total_frames": 159,
+    "speech_duration_s": 0.05,
+    "speech_fraction": 0.031446540880503145,
+    "kalman_noise_median_db": -46.42183323149434
+  },
+  "noise_estimation": {
+    "mode": "заданная начальная пауза пользователя",
+    "declared_noise_pause_s": 0.5,
+    "pause_duration_s": 0.5,
+    "longest_pause_s": 0.5,
+    "stft_bins": 257,
+    "mean_spectral_power": 7.01720866591254e-08
+  },
+  "snr_assessment": {
+    "mode": "эксплуатационная оценка без эталона",
+    "snr_db": 19.997212120476583,
+    "measurement_stage": "входной сигнал до очистки",
+    "post_cleanup_snr_db": null,
+    "noise_floor_dbfs": -46.17440205779878,
+    "post_cleanup_noise_floor_dbfs": -60.26186230955767,
+    "reliability_note": null,
+    "confidence": {
+      "basis": "кадры stage07 VAD после сглаживания stage08",
+      "speech_frames": 5,
+      "pause_frames": 154,
+      "is_probability": false
+    },
+    "units": "дБ",
+    "method": "энергия речевых кадров минус медианная энергия кадров пауз по VAD"
+  },
+  "recognition": {
+    "command": null,
+    "distance": 6.083375515424474,
+    "distance_units": "усреднённая стоимость DTW в пространстве MFCC",
+    "threshold": 6.030538185249522,
+    "threshold_margin": -0.052837330174951624,
+    "accepted": false
+  },
+  "confidence": {
+    "kind": "положение относительно демонстрационного порога DTW",
+    "margin": -0.052837330174951624,
+    "units": "расстояние DTW",
+    "is_probability": false,
+    "mfcc_frames": 159
+  },
+  "recommendation": {
+    "command": null,
+    "recognition_status": "команда не распознана",
+    "snr_db": 19.997212120476583,
+    "criterion_snr_db": 10.0,
+    "channel_status": "канал в норме по критерию ОСШ 10 дБ",
+    "operator_action": "запросить повтор команды"
+  },
+  "cleaned_wav": "data\\processed\\stage10_stage09_demo_unknown_noisy_declared_pause_clean.wav",
+  "known_demo_test": {
+    "source_clip": "demo_unknown.wav",
+    "input_wav": "data\\processed\\stage09_demo_unknown_noisy.wav",
+    "expected_command": null,
+    "recognized_command": null,
+    "recognition_attempted": true,
+    "correct": true,
+    "mode": "declared_initial_pause",
+    "declared_noise_pause_s": 0.5,
+    "stage09_cleanup_method": "wiener",
+    "stage09_target_input_snr_db": 6.0,
+    "stage09_measured_input_snr_db": 6.0,
+    "stage10_vad_speech_duration_s": 0.05,
+    "stage10_snr_mode": "эксплуатационная оценка без эталона"
+  }
+}

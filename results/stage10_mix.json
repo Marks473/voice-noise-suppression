@@ -1,0 +1,64 @@
+{
+  "input": "C:\\Temp\\voice_report_g3u6zarm\\data\\processed\\mix.wav",
+  "sample_rate_hz": 16000,
+  "duration_s": 6.0,
+  "rms_dbfs": -42.37788294812378,
+  "status": "шумоподавление недостаточно",
+  "selected_method": "wiener",
+  "method_selection_source": "results/stage06_metrics.json, максимальный контрольный ОСШ этапа 6",
+  "vad_activity": {
+    "speech_frames": 5,
+    "total_frames": 599,
+    "speech_duration_s": 0.05,
+    "speech_fraction": 0.008347245409015025,
+    "kalman_noise_median_db": -45.12292295579696
+  },
+  "noise_estimation": {
+    "mode": "паузы определены VAD",
+    "declared_noise_pause_s": null,
+    "pause_duration_s": 5.95,
+    "longest_pause_s": 5.52253125,
+    "stft_bins": 257,
+    "mean_spectral_power": 1.3541027158045026e-07
+  },
+  "snr_assessment": {
+    "mode": "контрольное ОСШ с эталоном",
+    "control_snr_db": 9.013785277279696,
+    "operational_input_snr_db": 14.888716967514064,
+    "operational_output_snr_db": null,
+    "input_noise_floor_dbfs": -44.72664557228882,
+    "output_noise_floor_dbfs": -58.75932305616124,
+    "operational_note": null,
+    "confidence": {
+      "basis": "сравнение с эталоном speech при точном входе mix.wav",
+      "is_probability": false
+    },
+    "units": "дБ",
+    "reference": "data\\processed\\reference.npz"
+  },
+  "recognition": {
+    "command": null,
+    "distance": 13.321444934523468,
+    "distance_units": "усреднённая стоимость DTW в пространстве MFCC",
+    "threshold": 6.030538185249522,
+    "threshold_margin": -7.290906749273946,
+    "accepted": false
+  },
+  "confidence": {
+    "kind": "положение относительно демонстрационного порога DTW",
+    "margin": -7.290906749273946,
+    "units": "расстояние DTW",
+    "is_probability": false,
+    "mfcc_frames": 599
+  },
+  "recommendation": {
+    "command": null,
+    "recognition_status": "команда не распознана",
+    "snr_db": 9.013785277279696,
+    "criterion_snr_db": 10.0,
+    "channel_status": "шумоподавление недостаточно",
+    "operator_action": "повторить после усиления шумоподавления"
+  },
+  "cleaned_wav": "data\\processed\\stage10_mix_clean.wav",
+  "plot": "results/stage10_pipeline.png"
+}

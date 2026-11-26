@@ -1,0 +1,11 @@
+{
+  "samplerate_hz": 16000,
+  "snr_db": {
+    "input": -1.0001317573451332,
+    "subtraction": 8.237711364492528,
+    "notch": 3.6753779939667024,
+    "wiener": 8.76179907918638
+  },
+  "selected_method": "wiener",
+  "selection_criterion": "maximum SNR against reference.npz[speech]"
+}

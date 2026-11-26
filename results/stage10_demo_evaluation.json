@@ -1,0 +1,35 @@
+{
+  "stage09_reported": {
+    "correct": 3,
+    "total_cases": 3
+  },
+  "stage10_automatic_vad": {
+    "correct": 1,
+    "total_cases": 3,
+    "recognition_attempts": 3,
+    "fraction": 0.3333333333333333,
+    "missed_known_commands": [
+      "demo_start.wav",
+      "demo_stop.wav"
+    ],
+    "unknown_rejected": [
+      "demo_unknown.wav"
+    ],
+    "unknown_accepted": [],
+    "not_attempted": []
+  },
+  "stage10_declared_initial_pause": {
+    "declared_noise_pause_s": 0.5,
+    "correct": 3,
+    "total_cases": 3,
+    "recognition_attempts": 3,
+    "fraction": 1.0,
+    "missed_known_commands": [],
+    "unknown_rejected": [
+      "demo_unknown.wav"
+    ],
+    "unknown_accepted": [],
+    "not_attempted": []
+  },
+  "note": "Этап 10 использовал три зашумлённых WAV этапа 9. Для сравнения с автоматическим VAD повторён тот же вход с известной начальной тишиной 0.50 с. Оценка ОСШ для этих файлов эксплуатационная и не читает WAV с суффиксом _reference."
+}

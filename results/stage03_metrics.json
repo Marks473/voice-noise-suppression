@@ -1,0 +1,17 @@
+{
+  "samplerate_hz": 16000,
+  "window_ms": 32.0,
+  "hop_ms": 8.0,
+  "stft_shape_frequency_time": [
+    257,
+    751
+  ],
+  "roundtrip_max_abs_error": 2.7755575615628914e-17,
+  "roundtrip_tolerance": 1e-10,
+  "noise_power_quantity": "linear mean squared STFT magnitude",
+  "noise_power_bins": 257,
+  "noise_pause_frames": 679,
+  "noise_power_mean": 1.0569384487663971e-07,
+  "noise_power_min": 2.4650346177747657e-08,
+  "noise_power_max": 7.95982851981819e-06
+}
